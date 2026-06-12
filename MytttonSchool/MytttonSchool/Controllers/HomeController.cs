@@ -12,11 +12,13 @@ namespace MytttonSchool.Controllers
     {
         private readonly ApplicationDbContext _context;
         public readonly IWebHostEnvironment _env;
+        private readonly IImageService _imageService;
 
-        public HomeController(ApplicationDbContext context,IWebHostEnvironment env)
+        public HomeController(ApplicationDbContext context,IWebHostEnvironment env, IImageService imageService)
         {
             _context = context;
             _env = env;
+            _imageService = imageService;
         }
         public async Task<ActionResult> Index()
         {
@@ -47,19 +49,21 @@ namespace MytttonSchool.Controllers
             // Gestion de l'image (si fournie)
             if (etu.imgURL != null && etu.imgURL.Length > 0)
             {
-                string dossier = Path.Combine(_env.WebRootPath, "images", "profile");
-                if (!Directory.Exists(dossier))
+                var validationError = _imageService.Validate(etu.imgURL);
+                if (validationError != null)
                 {
-                    Directory.CreateDirectory(dossier);
+                    ModelState.AddModelError("imgURL", validationError);
+                    return View(etu);
                 }
 
-                string fileName = DateTime.Now.ToString("yyyymmddhhmmssfff") + Path.GetExtension(etu.imgURL.FileName);
-                string chemin = Path.Combine(dossier, fileName);
-                using (var stream = new FileStream(chemin, FileMode.Create))
+                var save = await _imageService.SaveAsync(etu.imgURL);
+                if (!save.Success)
                 {
-                    await etu.imgURL.CopyToAsync(stream);
+                    ModelState.AddModelError("imgURL", save.ErrorMessage ?? "Erreur lors de la sauvegarde de l'image");
+                    return View(etu);
                 }
-                StrImage = "/images/profile/" + fileName;
+
+                StrImage = save.Url;
             }
 
             // Créer et sauvegarder l'entité même si aucune image n'a été fournie
@@ -149,30 +153,27 @@ namespace MytttonSchool.Controllers
 
             if (uploadedFile != null && uploadedFile.Length > 0)
             {
-                // Dossier de stockage (uniformisé en /images/profile)
-                string dossier = Path.Combine(_env.WebRootPath, "images", "profile");
-                if (!Directory.Exists(dossier))
-                    Directory.CreateDirectory(dossier);
+                var validationError = _imageService.Validate(uploadedFile);
+                if (validationError != null)
+                {
+                    ModelState.AddModelError("imgURL", validationError);
+                    return View(etudiant);
+                }
 
                 // Supprimer l'ancienne image si elle existe
                 if (!string.IsNullOrEmpty(etu.imgURL))
                 {
-                    string oldImageFullPath = Path.Combine(_env.WebRootPath, etu.imgURL.TrimStart('/'));
-                    if (System.IO.File.Exists(oldImageFullPath))
-                        System.IO.File.Delete(oldImageFullPath);
+                    await _imageService.DeleteAsync(etu.imgURL);
                 }
 
-                // Générer un nom unique
-                string fileName = DateTime.Now.ToString("yyyyMMddHHmmssfff") + Path.GetExtension(uploadedFile.FileName);
-                string chemin = Path.Combine(dossier, fileName);
-
-                using (var stream = new FileStream(chemin, FileMode.Create))
+                var save = await _imageService.SaveAsync(uploadedFile);
+                if (!save.Success)
                 {
-                    await uploadedFile.CopyToAsync(stream);   // Note : stream en minuscule
+                    ModelState.AddModelError("imgURL", save.ErrorMessage ?? "Erreur lors de la sauvegarde de l'image");
+                    return View(etudiant);
                 }
 
-                // Mise à jour du chemin dans l'entité
-                etu.imgURL = "/images/profile/" + fileName;
+                etu.imgURL = save.Url;
             }
 
             // Mise à jour des autres champs (sauf l'image si non modifiée)

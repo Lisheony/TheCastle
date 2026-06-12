@@ -13,11 +13,13 @@ namespace FormulaireEtudiant.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly IWebHostEnvironment _env;
+        private readonly IImageService _imageService;
 
-        public HomeController(ApplicationDbContext context, IWebHostEnvironment env)
+        public HomeController(ApplicationDbContext context, IWebHostEnvironment env, IImageService imageService)
         {
             _context = context;
             _env = env;
+            _imageService = imageService;
         }
 
         [HttpGet]
@@ -40,22 +42,25 @@ namespace FormulaireEtudiant.Controllers
 
             // Récupération du fichier uploadé (si présent)
             IFormFile? uploadedFile = Request.Form.Files["ImageUrl"];
-
             if (uploadedFile != null && uploadedFile.Length > 0)
             {
-                string dossier = Path.Combine(_env.WebRootPath, "images", "profile");
-                if (!Directory.Exists(dossier))
-                    Directory.CreateDirectory(dossier);
-
-                string fileName = DateTime.Now.ToString("yyyymmddhhmmssfff") + Path.GetExtension(uploadedFile.FileName);
-                string chemin = Path.Combine(dossier, fileName);
-                using (var stream = new FileStream(chemin, FileMode.Create))
+                var validationError = _imageService.Validate(uploadedFile);
+                if (validationError != null)
                 {
-                    await uploadedFile.CopyToAsync(stream);
+                    ModelState.AddModelError("ImageUrl", validationError);
+                    ViewBag.PersonneId = new SelectList(_context.tbPersonne, "IdPersonne", "nom");
+                    return View(personne);
                 }
 
-                strImage = "/images/profile/" + fileName;
-                personne.ImageUrl = strImage;
+                var save = await _imageService.SaveAsync(uploadedFile);
+                if (!save.Success)
+                {
+                    ModelState.AddModelError("ImageUrl", save.ErrorMessage ?? "Erreur lors de la sauvegarde de l'image");
+                    ViewBag.PersonneId = new SelectList(_context.tbPersonne, "IdPersonne", "nom");
+                    return View(personne);
+                }
+
+                personne.ImageUrl = save.Url;
             }
 
             _context.tbPersonne.Add(personne);
@@ -99,26 +104,29 @@ namespace FormulaireEtudiant.Controllers
 
             if (uploadedFile != null && uploadedFile.Length > 0)
             {
-                string dossier = Path.Combine(_env.WebRootPath, "images", "profile");
-                if (!Directory.Exists(dossier))
-                    Directory.CreateDirectory(dossier);
+                var validationError = _imageService.Validate(uploadedFile);
+                if (validationError != null)
+                {
+                    ModelState.AddModelError("ImageUrl", validationError);
+                    TempData["img"] = model.ImageUrl;
+                    return View(model);
+                }
 
                 // Supprimer l'ancienne image si elle existe
                 if (!string.IsNullOrEmpty(personne.ImageUrl))
                 {
-                    string oldImageFullPath = Path.Combine(_env.WebRootPath, personne.ImageUrl.TrimStart('/'));
-                    if (System.IO.File.Exists(oldImageFullPath))
-                        System.IO.File.Delete(oldImageFullPath);
+                    await _imageService.DeleteAsync(personne.ImageUrl);
                 }
 
-                string fileName = DateTime.Now.ToString("yyyymmddhhmmssfff") + Path.GetExtension(uploadedFile.FileName);
-                string chemin = Path.Combine(dossier, fileName);
-                using (var stream = new FileStream(chemin, FileMode.Create))
+                var save = await _imageService.SaveAsync(uploadedFile);
+                if (!save.Success)
                 {
-                    await uploadedFile.CopyToAsync(stream);
+                    ModelState.AddModelError("ImageUrl", save.ErrorMessage ?? "Erreur lors de la sauvegarde de l'image");
+                    TempData["img"] = model.ImageUrl;
+                    return View(model);
                 }
 
-                personne.ImageUrl = "/images/profile/" + fileName;
+                personne.ImageUrl = save.Url;
             }
 
             // Mettre à jour les autres champs (si l'image n'est pas modifiée, elle reste)

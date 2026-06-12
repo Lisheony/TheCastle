@@ -12,11 +12,13 @@ namespace FormulaireEtudiant.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly IWebHostEnvironment _env;
+        private readonly IImageService _imageService;
 
-        public EtudiantController(ApplicationDbContext context, IWebHostEnvironment env)
+        public EtudiantController(ApplicationDbContext context, IWebHostEnvironment env, IImageService imageService)
         {
             _context = context;
             _env = env;
+            _imageService = imageService;
         }
 
         public async Task<IActionResult> Index()
@@ -45,18 +47,21 @@ namespace FormulaireEtudiant.Controllers
             IFormFile? uploadedFile = Request.Form.Files["ImageUrl"];
             if (uploadedFile != null && uploadedFile.Length > 0)
             {
-                string dossier = Path.Combine(_env.WebRootPath, "images", "profile");
-                if (!Directory.Exists(dossier))
-                    Directory.CreateDirectory(dossier);
-
-                string fileName = DateTime.Now.ToString("yyyymmddhhmmssfff") + Path.GetExtension(uploadedFile.FileName);
-                string chemin = Path.Combine(dossier, fileName);
-                using (var stream = new FileStream(chemin, FileMode.Create))
+                var validationError = _imageService.Validate(uploadedFile);
+                if (validationError != null)
                 {
-                    await uploadedFile.CopyToAsync(stream);
+                    TempData["er"] = validationError;
+                    return RedirectToAction("Index");
                 }
 
-                personne.ImageUrl = "/images/profile/" + fileName;
+                var save = await _imageService.SaveAsync(uploadedFile);
+                if (!save.Success)
+                {
+                    TempData["er"] = save.ErrorMessage ?? "Erreur lors de la sauvegarde de l'image";
+                    return RedirectToAction("Index");
+                }
+
+                personne.ImageUrl = save.Url;
             }
 
             _context.tbPersonne.Add(personne);
@@ -109,26 +114,29 @@ namespace FormulaireEtudiant.Controllers
             IFormFile? uploadedFile = Request.Form.Files["ImageUrl"];
             if (uploadedFile != null && uploadedFile.Length > 0)
             {
-                string dossier = Path.Combine(_env.WebRootPath, "images", "profile");
-                if (!Directory.Exists(dossier))
-                    Directory.CreateDirectory(dossier);
+                var validationError = _imageService.Validate(uploadedFile);
+                if (validationError != null)
+                {
+                    TempData["er"] = validationError;
+                    TempData["img"] = etu.Personne?.ImageUrl;
+                    return View(model);
+                }
 
-                // Supprimer ancienne image si existe
+                // Supprimer l'ancienne image si elle existe
                 if (!string.IsNullOrEmpty(etu.Personne?.ImageUrl))
                 {
-                    string oldImageFullPath = Path.Combine(_env.WebRootPath, etu.Personne.ImageUrl.TrimStart('/'));
-                    if (System.IO.File.Exists(oldImageFullPath))
-                        System.IO.File.Delete(oldImageFullPath);
+                    await _imageService.DeleteAsync(etu.Personne.ImageUrl);
                 }
 
-                string fileName = DateTime.Now.ToString("yyyymmddhhmmssfff") + Path.GetExtension(uploadedFile.FileName);
-                string chemin = Path.Combine(dossier, fileName);
-                using (var stream = new FileStream(chemin, FileMode.Create))
+                var save = await _imageService.SaveAsync(uploadedFile);
+                if (!save.Success)
                 {
-                    await uploadedFile.CopyToAsync(stream);
+                    TempData["er"] = save.ErrorMessage ?? "Erreur lors de la sauvegarde de l'image";
+                    TempData["img"] = etu.Personne?.ImageUrl;
+                    return View(model);
                 }
 
-                etu.Personne.ImageUrl = "/images/profile/" + fileName;
+                etu.Personne.ImageUrl = save.Url;
             }
 
             if (!string.IsNullOrEmpty(nom)) etu.Personne.nom = nom;
@@ -165,9 +173,7 @@ namespace FormulaireEtudiant.Controllers
                     // supprimer image
                     if (!string.IsNullOrEmpty(personne.ImageUrl))
                     {
-                        string oldImageFullPath = Path.Combine(_env.WebRootPath, personne.ImageUrl.TrimStart('/'));
-                        if (System.IO.File.Exists(oldImageFullPath))
-                            System.IO.File.Delete(oldImageFullPath);
+                        await _imageService.DeleteAsync(personne.ImageUrl);
                     }
 
                     _context.tbPersonne.Remove(personne);

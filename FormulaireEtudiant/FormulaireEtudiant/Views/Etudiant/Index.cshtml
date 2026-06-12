@@ -11,6 +11,10 @@
     {
         <p class="text-success">@TempData["Success"]</p>
     }
+    @if (TempData["er"] != null)
+    {
+        <p class="text-danger">@TempData["er"]</p>
+    }
 
     <div class="row mb-4">
         <div class="col-12">
