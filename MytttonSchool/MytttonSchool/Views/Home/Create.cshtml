@@ -1,0 +1,44 @@
+﻿@model EtudiantDto
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<h2>Ajouter un Etudiant</h2>
+<div class="col-md-10 p-5 mt-5 mx-auto">
+    <form asp-action="Create" enctype="multipart/form-data">
+        <div class="mb-2">
+            <label asp-for="nom" class="col-form-label"></label>
+            <input class="form-control" autocomplete="off" placeholder="Nom" asp-for="nom" />
+            <span class="text-danger" asp-validation-for="nom"></span>
+        </div>
+
+        <div class="col-md-4 p-4 mb-3 mx-auto">
+            <select asp-for="codeEtudiant" asp-items="ViewBag.etudi" class="form-select">
+                <option value="">---Choisir une personne---</option>
+            </select>
+        </div>
+
+         <div class="mb-2">
+            <label asp-for="prenom" class="col-form-label"></label>
+            <input class="form-control" autocomplete="off" placeholder="Nom" asp-for="prenom" />
+            <span class="text-danger" asp-validation-for="prenom"></span>
+        </div>
+
+         <div class="mb-2">
+            <label class="col-form-label">Adresse</label>
+            <input class="form-control" autocomplete="off" placeholder="Adresse" asp-for="adresse" />
+            <span class="text-danger" asp-validation-for="adresse"></span>
+        </div>
+
+        <div class="mb-2">
+            <label class="col-form-label">Photo</label>
+            <input class="form-control" autocomplete="off" placeholder="Profile" asp-for="imgURL" type="file" accept="image/*" />
+            <span class="text-danger"></span>
+        </div>
+
+        <div class="mb-2">
+            <button type="submit">Ajouter</button>
+        </div>
+    </form>
+</div>

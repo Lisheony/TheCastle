@@ -1,0 +1,194 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|c:\\users\\lishe\\documents\\projects\\mytttonschool\\mytttonschool\\views\\home\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|solutionrelative:mytttonschool\\views\\home\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|c:\\users\\lishe\\documents\\projects\\mytttonschool\\mytttonschool\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|solutionrelative:mytttonschool\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|c:\\users\\lishe\\documents\\projects\\mytttonschool\\mytttonschool\\models\\etudiantdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|solutionrelative:mytttonschool\\models\\etudiantdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|c:\\users\\lishe\\documents\\projects\\mytttonschool\\mytttonschool\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|solutionrelative:mytttonschool\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|c:\\users\\lishe\\documents\\projects\\mytttonschool\\mytttonschool\\views\\home\\inscription.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|solutionrelative:mytttonschool\\views\\home\\inscription.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|c:\\users\\lishe\\documents\\projects\\mytttonschool\\mytttonschool\\views\\home\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|solutionrelative:mytttonschool\\views\\home\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|c:\\users\\lishe\\documents\\projects\\mytttonschool\\mytttonschool\\models\\etudiant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|solutionrelative:mytttonschool\\models\\etudiant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|c:\\users\\lishe\\documents\\projects\\mytttonschool\\mytttonschool\\controllers\\etudiantcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|solutionrelative:mytttonschool\\controllers\\etudiantcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|c:\\users\\lishe\\documents\\projects\\mytttonschool\\mytttonschool\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|solutionrelative:mytttonschool\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|c:\\users\\lishe\\documents\\projects\\mytttonschool\\mytttonschool\\services\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{14127E36-B27C-40D9-E286-034C7A3F4D94}|MytttonSchool\\MytttonSchool.csproj|solutionrelative:mytttonschool\\services\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Views\\Home\\Edit.cshtml",
+              "RelativeDocumentMoniker": "MytttonSchool\\Views\\Home\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Views\\Home\\Edit.cshtml*",
+              "RelativeToolTip": "MytttonSchool\\Views\\Home\\Edit.cshtml*",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAABYAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-06T16:37:26.926Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{c6f34f0d-7ae5-4f3a-be61-fe0c21ae9eb8}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Inscription.cshtml",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Views\\Home\\Inscription.cshtml",
+              "RelativeDocumentMoniker": "MytttonSchool\\Views\\Home\\Inscription.cshtml",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Views\\Home\\Inscription.cshtml",
+              "RelativeToolTip": "MytttonSchool\\Views\\Home\\Inscription.cshtml",
+              "ViewState": "AgIAADsAAAAAAAAAAAAAAEgAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-06T16:00:08.121Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "MytttonSchool\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "MytttonSchool\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAADgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-02T16:59:53.112Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "MytttonSchool\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "MytttonSchool\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAG8AAAAAAAAAAAAgwIsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-02T16:00:14.262Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "EtudiantController.cs",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Controllers\\EtudiantController.cs",
+              "RelativeDocumentMoniker": "MytttonSchool\\Controllers\\EtudiantController.cs",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Controllers\\EtudiantController.cs",
+              "RelativeToolTip": "MytttonSchool\\Controllers\\EtudiantController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-02T16:00:04.028Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Views\\Home\\Create.cshtml",
+              "RelativeDocumentMoniker": "MytttonSchool\\Views\\Home\\Create.cshtml",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Views\\Home\\Create.cshtml",
+              "RelativeToolTip": "MytttonSchool\\Views\\Home\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-02T15:32:38.702Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "EtudiantDto.cs",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Models\\EtudiantDto.cs",
+              "RelativeDocumentMoniker": "MytttonSchool\\Models\\EtudiantDto.cs",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Models\\EtudiantDto.cs",
+              "RelativeToolTip": "MytttonSchool\\Models\\EtudiantDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABTAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-02T15:21:16.551Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Program.cs",
+              "RelativeDocumentMoniker": "MytttonSchool\\Program.cs",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Program.cs",
+              "RelativeToolTip": "MytttonSchool\\Program.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAIBJwAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-02T15:15:11.976Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Etudiant.cs",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Models\\Etudiant.cs",
+              "RelativeDocumentMoniker": "MytttonSchool\\Models\\Etudiant.cs",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Models\\Etudiant.cs",
+              "RelativeToolTip": "MytttonSchool\\Models\\Etudiant.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-02T18:09:33.834Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Services\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "MytttonSchool\\Services\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\MytttonSchool\\MytttonSchool\\Services\\ApplicationDbContext.cs",
+              "RelativeToolTip": "MytttonSchool\\Services\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-02T15:15:25.478Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model IEnumerable<FormulaireEtudiant.Models.Etudiant>
+@{
+    ViewData["Title"] = "Étudiants - UNITECH";
+}
+
+<div class="container mt-4">
+    @if (TempData["Success"] != null)
+    {
+        <p class="text-success">@TempData["Success"]</p>
+    }
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h3>Liste des étudiants</h3>
+            @if (Model != null && Model.Any())
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Discipline</th>
+                            <th>Photo</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Personne?.nom</td>
+                                <td>@item.Personne?.prenom</td>
+                                <td>@item.discipline</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.Personne?.ImageUrl))
+                                    {
+                                        <img src="@item.Personne.ImageUrl" style="max-width:80px;" />
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary me-1">Modifier</a>
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline" onsubmit="return confirm('Supprimer cet étudiant ?');">
+                                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p>Aucun étudiant enregistré.</p>
+            }
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-person-plus-fill me-2"></i>Ajouter un étudiant
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form action="/Etudiant/Create" method="post" enctype="multipart/form-data">
+
+                        <!-- Image -->
+                        <div class="mb-3">
+                            <label class="form-label">Image</label>
+                            <input type="file" id="ImageUrl" name="ImageUrl" accept="image/*" class="form-control" />
+                        </div>
+                        <!-- Discipline -->
+                        <div class="mb-3">
+                            <label for="Discipline" class="form-label">Discipline</label>
+                            <input type="text" class="form-control" id="Discipline" name="Discipline"
+                                   placeholder="Entrez la discipline" />
+                        </div>
+                        <!-- Nom -->
+                        <div class="mb-3">
+                            <label class="form-label">Nom</label>
+                            <input type="text" class="form-control" id="Nom" name="Nom"
+                                   placeholder="Entrez le nom" required />
+                        </div>
+
+                        <!-- Prénom -->
+                        <div class="mb-3">
+                            <label for="Prenom" class="form-label">Prénom</label>
+                            <input type="text" class="form-control" id="Prenom" name="Prenom"
+                                   placeholder="Entrez le prénom" required />
+                        </div>
+
+                        <!-- Sexe -->
+                        <div class="mb-3">
+                            <label for="Sexe" class="form-label">Sexe</label>
+                            <select class="form-select" id="Sexe" name="Sexe" required>
+                                <option value="">-- Choisir le sexe --</option>
+                                <option value="M">Masculin</option>
+                                <option value="F">Féminin</option>
+                            </select>
+                        </div>
+
+                        <hr />
+                        <div class="d-flex justify-content-between">
+                            <a href="/" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left-circle"></i> Retour
+                            </a>
+                            <button class="btn btn-primary" type="submit">
+                                <i class="bi bi-check-circle"></i> Enregistrer
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

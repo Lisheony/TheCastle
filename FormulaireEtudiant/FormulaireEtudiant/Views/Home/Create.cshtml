@@ -1,0 +1,35 @@
+@model FormulaireEtudiant.Models.Personne
+@{
+}
+<h2>Ajouter une Personne</h2>
+<div class="col-md-8 p-4 mx-auto">
+    <form asp-action="Create" enctype="multipart/form-data">
+        <div class="mb-2">
+            <label asp-for="nom" class="form-label">Nom</label>
+            <input asp-for="nom" class="form-control" />
+            <span asp-validation-for="nom" class="text-danger"></span>
+        </div>
+
+        <div class="mb-2">
+            <label asp-for="prenom" class="form-label">Prénom</label>
+            <input asp-for="prenom" class="form-control" />
+            <span asp-validation-for="prenom" class="text-danger"></span>
+        </div>
+
+        <div class="mb-2">
+            <label asp-for="sexe" class="form-label">Sexe</label>
+            <input asp-for="sexe" class="form-control" />
+            <span asp-validation-for="sexe" class="text-danger"></span>
+        </div>
+
+        <div class="mb-2">
+            <label asp-for="ImageUrl" class="form-label">Photo</label>
+            <input asp-for="ImageUrl" type="file" accept="image/*" class="form-control" />
+            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+        </div>
+
+        <div class="mb-2">
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+        </div>
+    </form>
+</div>

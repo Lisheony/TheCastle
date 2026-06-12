@@ -1,0 +1,123 @@
+﻿@model MytttonSchool.Models.EtudiantDto
+
+@{
+    ViewData["Title"] = "Nouvel étudiant";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Carte principale -->
+            <div class="card border-0 shadow-lg rounded-4">
+                <!-- En-tête avec dégradé -->
+                <div class="card-header bg-primary bg-gradient text-white rounded-top-4 p-4 border-0">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="bi bi-person-plus-fill me-2"></i>Ajouter un étudiant
+                    </h3>
+                </div>
+
+                <!-- Corps du formulaire -->
+                <div class="card-body p-4 p-lg-5">
+                    @if (TempData["n"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["n"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Create" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+                        <!-- Ligne 1 : Nom et Prénom en colonnes -->
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label asp-for="nom" class="form-label fw-semibold text-secondary">Nom</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="bi bi-person text-muted"></i>
+                                    </span>
+                                    <input asp-for="nom" class="form-control border-start-0"
+                                           placeholder="Ex. Dupont" />
+                                </div>
+                                <span asp-validation-for="nom" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="prenom" class="form-label fw-semibold text-secondary">Prénom</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0">
+                                        <i class="bi bi-person-badge text-muted"></i>
+                                    </span>
+                                    <input asp-for="prenom" class="form-control border-start-0"
+                                           placeholder="Ex. Jean" />
+                                </div>
+                                <span asp-validation-for="prenom" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Adresse (pleine largeur) -->
+                        <div class="mt-4">
+                            <label asp-for="adresse" class="form-label fw-semibold text-secondary">Adresse</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-geo-alt text-muted"></i>
+                                </span>
+                                <textarea asp-for="adresse" class="form-control border-start-0" rows="2"
+                                          placeholder="Rue, code postal, ville"></textarea>
+                            </div>
+                            <span asp-validation-for="adresse" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Image (upload) -->
+                        <div class="mt-4">
+                            <label asp-for="imgURL" class="form-label fw-semibold text-secondary">Photo</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-camera text-muted"></i>
+                                </span>
+                                <input asp-for="imgURL" type="file" class="form-control border-start-0"
+                                       accept="image/*" onchange="previewImage(event)" />
+                            </div>
+                            <span asp-validation-for="imgURL" class="text-danger small"></span>
+                            <div class="mt-3 text-center">
+                                <img id="imgPreview" src="#" alt="Aperçu"
+                                     class="img-thumbnail rounded-3" style="max-width: 200px; display: none;" />
+                            </div>
+                        </div>
+
+                        <!-- Boutons -->
+                        <div class="d-flex justify-content-between mt-5 pt-3 border-top">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-arrow-left me-1"></i>Retour
+                            </a>
+                            <button type="submit" class="btn btn-primary bg-gradient px-5 shadow-sm">
+                                <i class="bi bi-check-lg me-1"></i>Enregistrer
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const preview = document.getElementById('imgPreview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+}

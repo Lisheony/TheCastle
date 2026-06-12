@@ -1,0 +1,48 @@
+@model FormulaireEtudiant.Models.Etudiant
+@{
+    ViewData["Title"] = "Modifier étudiant";
+}
+
+<h2>Modifier un étudiant</h2>
+<div class="col-md-8 p-4 mx-auto">
+    <form asp-action="Edit" asp-route-id="@Model.Id" enctype="multipart/form-data" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label class="form-label">Photo actuelle</label>
+            <div>
+                <img src="@Model.Personne?.ImageUrl ?? TempData["img"]" alt="Photo actuelle" style="max-width:200px;" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nouvelle photo (laisser vide pour conserver)</label>
+            <input type="file" name="ImageUrl" accept="image/*" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nom</label>
+            <input name="nom" value="@Model.Personne?.nom" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Prénom</label>
+            <input name="prenom" value="@Model.Personne?.prenom" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sexe</label>
+            <input name="sexe" value="@Model.Personne?.sexe" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Discipline</label>
+            <input asp-for="discipline" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Sauvegarder</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Annuler</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,122 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+     
+}
+<div class="card">
+    <div class="card-header">
+        <span class="tag">Dossier d'inscription</span>
+        <h1>Fiche Étudiant</h1>
+        <p>Remplissez tous les champs obligatoires pour valider votre inscription.</p>
+    </div>
+
+    <div class="card-body">
+        <form id="studentForm" novalidate>
+
+            <!-- Informations personnelles -->
+            <div class="section-title">Informations personnelles</div>
+
+            <div class="grid-2">
+                <div class="field">
+                    <label for="prenom">Prénom <span>*</span></label>
+                    <input type="text" id="prenom" name="prenom" placeholder="ex. Marie" required />
+                </div>
+                <div class="field">
+                    <label for="nom">Nom <span>*</span></label>
+                    <input type="text" id="nom" name="nom" placeholder="ex. Dupont" required />
+                </div>
+                <div class="field">
+                    <label for="dob">Date de naissance <span>*</span></label>
+                    <input type="date" id="dob" name="dob" required />
+                </div>
+                <div class="field">
+                    <label for="genre">Genre <span>*</span></label>
+                    <select id="genre" name="genre" required>
+                        <option value="" disabled selected>Sélectionner…</option>
+                        <option>Homme</option>
+                        <option>Femme</option>
+                        <option>Autre / Non précisé</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Coordonnées -->
+            <div class="section-title">Coordonnées</div>
+
+            <div class="grid-2">
+                <div class="field col-full">
+                    <label for="email">Adresse e-mail <span>*</span></label>
+                    <input type="email" id="email" name="email" placeholder="ex. marie.dupont@univ.fr" required />
+                </div>
+                <div class="field">
+                    <label for="tel">Téléphone <span>*</span></label>
+                    <input type="tel" id="tel" name="tel" placeholder="ex. 06 12 34 56 78" required />
+                </div>
+                <div class="field">
+                    <label for="ville">Ville <span>*</span></label>
+                    <input type="text" id="ville" name="ville" placeholder="ex. Paris" required />
+                </div>
+            </div>
+
+            <!-- Cursus -->
+            <div class="section-title">Cursus universitaire</div>
+
+            <div class="grid-2">
+                <div class="field">
+                    <label for="filiere">Filière <span>*</span></label>
+                    <select id="filiere" name="filiere" required>
+                        <option value="" disabled selected>Sélectionner…</option>
+                        <option>Informatique</option>
+                        <option>Mathématiques</option>
+                        <option>Droit</option>
+                        <option>Économie</option>
+                        <option>Lettres & Sciences humaines</option>
+                        <option>Médecine</option>
+                        <option>Sciences de l'ingénieur</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="niveau">Niveau d'études <span>*</span></label>
+                    <select id="niveau" name="niveau" required>
+                        <option value="" disabled selected>Sélectionner…</option>
+                        <option>Licence 1</option>
+                        <option>Licence 2</option>
+                        <option>Licence 3</option>
+                        <option>Master 1</option>
+                        <option>Master 2</option>
+                        <option>Doctorat</option>
+                    </select>
+                </div>
+                <div class="field col-full">
+                    <label for="notes">Informations complémentaires</label>
+                    <textarea id="notes" name="notes" placeholder="Bourses, situation particulière, commentaires…"></textarea>
+                </div>
+            </div>
+
+            <div class="btn-wrap">
+                <button type="submit">Soumettre l'inscription →</button>
+            </div>
+
+            <div class="toast" id="toast">✓ Inscription soumise avec succès !</div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('studentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const required = this.querySelectorAll('[required]');
+      let valid = true;
+      required.forEach(el => {
+        el.style.borderColor = '';
+        if (!el.value.trim()) { el.style.borderColor = '#e05c5c'; valid = false; }
+      });
+      if (!valid) return;
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+      this.reset();
+    });
+</script>

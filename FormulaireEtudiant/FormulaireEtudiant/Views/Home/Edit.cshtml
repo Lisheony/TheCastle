@@ -1,0 +1,44 @@
+@model FormulaireEtudiant.Models.Personne
+@{
+}
+<h2>Modifier une Personne</h2>
+<div class="col-md-8 p-4 mx-auto">
+    <form asp-action="Edit" asp-route-id="@Model.IdPersonne" enctype="multipart/form-data" method="post">
+        <input asp-for="IdPersonne" type="hidden" />
+
+        <div class="mb-3">
+            <label class="form-label">Photo actuelle</label>
+            <div>
+                <img src="@TempData["img"]" alt="Photo actuelle" style="max-width:200px;" />
+            </div>
+        </div>
+
+        <div class="mb-2">
+            <label asp-for="ImageUrl" class="form-label">Nouvelle photo (laisser vide pour conserver)</label>
+            <input asp-for="ImageUrl" type="file" accept="image/*" class="form-control" />
+            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+        </div>
+
+        <div class="mb-2">
+            <label asp-for="nom" class="form-label">Nom</label>
+            <input asp-for="nom" class="form-control" />
+            <span asp-validation-for="nom" class="text-danger"></span>
+        </div>
+
+        <div class="mb-2">
+            <label asp-for="prenom" class="form-label">Prénom</label>
+            <input asp-for="prenom" class="form-control" />
+            <span asp-validation-for="prenom" class="text-danger"></span>
+        </div>
+
+        <div class="mb-2">
+            <label asp-for="sexe" class="form-label">Sexe</label>
+            <input asp-for="sexe" class="form-control" />
+            <span asp-validation-for="sexe" class="text-danger"></span>
+        </div>
+
+        <div class="mb-2">
+            <button type="submit" class="btn btn-primary">Sauvegarder</button>
+        </div>
+    </form>
+</div>

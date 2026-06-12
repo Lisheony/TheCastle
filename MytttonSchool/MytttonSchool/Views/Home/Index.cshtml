@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Etudiant>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+    <div class="mx-auto border table-bordered rounded col-md-10 mp-5 mp-5">
+        @if(TempData["n"]!=null)
+        {
+            <p class="text-danger">@TempData["n"]</p>
+        }
+        <br />
+        <div class="col-md-12 mb-4 mt-3 p-0">
+            <a role="button" class="btn btn-primary" asp-action="create">Ajouter</a>
+        </div>
+    </div>
+    <h2>Liste Etudiant</h2>
+    <table class="table">
+        <thead>
+            <tr>
+               <th></th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Adresse</th>
+                <th></th>
+            </tr>
+           <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        @**@
+                        <td>
+                            <img src="@Url.Content(item.imgURL)" width="100" />
+                            @* <div style="width:100px; height:100px; padding:3px;">
+                                <img src="@item.imgURL" width="100" />
+                            </div> *@
+                        </td>
+                        <td>@item.nom</td>
+                        <td>@item.prenom</td>
+                        <td>@item.adresse</td>
+                        <td>
+                            <a class="btn bg-danger btn-sm bi bi-trash" asp-controller="Home" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                            <a class="btn btn-primary btn-sm bi bi-eye" asp-controller="Home" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                            <a class="btn btn-secondary btn-sm bi bi-pen" asp-controller="Home" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        </td>
+                    </tr>
+                }
+                
+           </tbody>
+    </table>
+</div>

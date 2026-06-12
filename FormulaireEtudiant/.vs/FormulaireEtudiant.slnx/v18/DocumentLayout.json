@@ -1,0 +1,133 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|c:\\users\\lishe\\documents\\projects\\formulaireetudiant\\formulaireetudiant\\views\\etudiant\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|solutionrelative:formulaireetudiant\\views\\etudiant\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|c:\\users\\lishe\\documents\\projects\\formulaireetudiant\\formulaireetudiant\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|solutionrelative:formulaireetudiant\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|c:\\users\\lishe\\documents\\projects\\formulaireetudiant\\formulaireetudiant\\models\\personnedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|solutionrelative:formulaireetudiant\\models\\personnedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|c:\\users\\lishe\\documents\\projects\\formulaireetudiant\\formulaireetudiant\\views\\etudiant\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|solutionrelative:formulaireetudiant\\views\\etudiant\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|c:\\users\\lishe\\documents\\projects\\formulaireetudiant\\formulaireetudiant\\models\\personne.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|solutionrelative:formulaireetudiant\\models\\personne.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|c:\\users\\lishe\\documents\\projects\\formulaireetudiant\\formulaireetudiant\\models\\etudiant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|solutionrelative:formulaireetudiant\\models\\etudiant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|c:\\users\\lishe\\documents\\projects\\formulaireetudiant\\formulaireetudiant\\models\\etudiantdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AAD68438-9EA3-C36F-AA9C-BC5D2FCCD435}|FormulaireEtudiant\\FormulaireEtudiant.csproj|solutionrelative:formulaireetudiant\\models\\etudiantdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "FormulaireEtudiant\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "FormulaireEtudiant\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-30T16:17:21.413Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Views\\Etudiant\\Index.cshtml",
+              "RelativeDocumentMoniker": "FormulaireEtudiant\\Views\\Etudiant\\Index.cshtml",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Views\\Etudiant\\Index.cshtml",
+              "RelativeToolTip": "FormulaireEtudiant\\Views\\Etudiant\\Index.cshtml",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAkwGIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-30T15:49:48.473Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Views\\Etudiant\\Create.cshtml",
+              "RelativeDocumentMoniker": "FormulaireEtudiant\\Views\\Etudiant\\Create.cshtml",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Views\\Etudiant\\Create.cshtml",
+              "RelativeToolTip": "FormulaireEtudiant\\Views\\Etudiant\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-30T15:48:11.923Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PersonneDto.cs",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Models\\PersonneDto.cs",
+              "RelativeDocumentMoniker": "FormulaireEtudiant\\Models\\PersonneDto.cs",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Models\\PersonneDto.cs",
+              "RelativeToolTip": "FormulaireEtudiant\\Models\\PersonneDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-30T15:39:50.55Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "EtudiantDto.cs",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Models\\EtudiantDto.cs",
+              "RelativeDocumentMoniker": "FormulaireEtudiant\\Models\\EtudiantDto.cs",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Models\\EtudiantDto.cs",
+              "RelativeToolTip": "FormulaireEtudiant\\Models\\EtudiantDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-30T15:39:04.114Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Personne.cs",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Models\\Personne.cs",
+              "RelativeDocumentMoniker": "FormulaireEtudiant\\Models\\Personne.cs",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Models\\Personne.cs",
+              "RelativeToolTip": "FormulaireEtudiant\\Models\\Personne.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-30T14:33:45.869Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Etudiant.cs",
+              "DocumentMoniker": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Models\\Etudiant.cs",
+              "RelativeDocumentMoniker": "FormulaireEtudiant\\Models\\Etudiant.cs",
+              "ToolTip": "C:\\Users\\lishe\\Documents\\Projects\\FormulaireEtudiant\\FormulaireEtudiant\\Models\\Etudiant.cs",
+              "RelativeToolTip": "FormulaireEtudiant\\Models\\Etudiant.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAABQAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-16T17:10:10.92Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
